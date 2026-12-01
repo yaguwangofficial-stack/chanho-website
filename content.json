@@ -2,7 +2,7 @@
   "version": 1,
   "settings": {
     "siteTitle": "Chanho Park",
-    "seoDescription": "Chanho Park. Former baseball player (13 seasons), creator, builder. Life's short. My list isn't.",
+    "seoDescription": "Chanho Park. Former baseball player, creator, builder.",
     "mode": "light",
     "accent": "#C8392B",
     "displayFont": "Pretendard",
@@ -15,17 +15,17 @@
     "name": "Chanho Park",
     "short": "Chanho",
     "location": "Seoul, Korea",
-    "catchphrase": "Life's short. My list isn't.",
+    "catchphrase": "Life is Short",
     "avatar": ""
   },
   "gate": {
     "eyebrow": "Chanho Park",
-    "title": "Life's short. My list isn't.",
+    "title": "Life is Short",
     "question": "Who's visiting?",
-    "personalLabel": "Get to know me",
+    "personalLabel": "who am I ?",
     "personalSub": "Socials, what I'm doing now, live streams, links",
     "workLabel": "Work with me",
-    "workSub": "Brands and partners: resume, portfolio, services"
+    "workSub": "For brands and collab: My resume, portfolio, services"
   },
   "tracks": {
     "me": {
