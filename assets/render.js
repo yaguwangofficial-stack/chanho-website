@@ -22,7 +22,7 @@
   function safeUrl(u) {
     u = String(u || "").trim();
     if (!u) return "";
-    if (/^(https?:|mailto:|tel:)/i.test(u) || /^[\w./-]+$/.test(u) || /^data:image\//i.test(u)) return u;
+    if (/^(https?:|mailto:|tel:)/i.test(u) || /^#[\w-]+$/.test(u) || /^[\w./-]+$/.test(u) || /^data:image\//i.test(u)) return u;
     if (/^[\w-]+(\.[\w-]+)+/.test(u)) return "https://" + u;
     return "";
   }
@@ -124,9 +124,16 @@
     },
     contact: function (s) {
       var cv = safeUrl(s.cvUrl);
+      var q = [];
+      if (s.subject) q.push("subject=" + encodeURIComponent(s.subject));
+      if (s.brief) q.push("body=" + encodeURIComponent(s.brief));
+      var mailto = "mailto:" + String(s.email || "").trim() + (q.length ? "?" + q.join("&") : "");
+      var checklist = String(s.brief || "").split("\n").map(function (l) { return l.replace(/:.*$/, "").trim(); }).filter(Boolean);
       return open(s) + '<div class="contact rv' + ph(s) + '"><p class="eyebrow">' + esc(s.tag || TAGS.contact) + "</p>" +
-        (s.title ? "<h2>" + esc(s.title) + "</h2>" : "") + (s.text ? "<p>" + esc(s.text) + "</p>" : "") + '<div class="actions">' +
-        (s.email ? '<a class="btn fill" href="mailto:' + esc(s.email) + '">Email me</a><button class="btn" type="button" data-copy="' + esc(s.email) + '">Copy address</button>' : "") +
+        (s.title ? "<h2>" + esc(s.title) + "</h2>" : "") + (s.text ? "<p>" + esc(s.text) + "</p>" : "") +
+        (checklist.length ? '<ul class="brief">' + checklist.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
+        '<div class="actions">' +
+        (s.email ? '<a class="btn fill" href="' + esc(mailto) + '">' + esc(s.button || "Email me") + '</a><button class="btn" type="button" data-copy="' + esc(s.email) + '">Copy address</button>' : "") +
         (cv ? '<a class="btn" href="' + esc(cv) + '" target="_blank" rel="noopener">' + esc(s.cvLabel || "CV") + "</a>" : "") +
         (s.email ? '<span class="mail">' + esc(s.email) + "</span>" : "") + "</div></div>" + close;
     }

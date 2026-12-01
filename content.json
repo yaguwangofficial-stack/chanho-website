@@ -81,6 +81,12 @@
               "note": "Main account"
             },
             {
+              "label": "Brands",
+              "handle": "Work with me",
+              "url": "#work",
+              "note": "Media kit and contact"
+            },
+            {
               "label": "TikTok (Live Streaming)",
               "handle": "@prkchanho",
               "url": "https://www.tiktok.com/@prkchanho?_r=1&_t=ZS-9BrBm9fzJRs",
@@ -263,10 +269,13 @@
           "visible": true,
           "title": "Let's work",
           "text": "Tell me about your brand and what you have in mind. I reply within 48 hours.",
-          "email": "chanhopaak@gmail.com",
+          "email": "chanhopark.collab@gmail.com",
           "cvUrl": "",
           "cvLabel": "Download CV (PDF)",
-          "placeholder": false
+          "placeholder": false,
+          "button": "Send a brief",
+          "subject": "Collab inquiry: [Brand name]",
+          "brief": "Brand and product: \nWhat you need (reel / TikTok / LIVE mention): \nTimeline: \nBudget: \nUsage rights / whitelisting: \nLinks: "
         }
       ]
     }
