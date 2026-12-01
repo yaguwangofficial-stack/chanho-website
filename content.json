@@ -36,8 +36,8 @@
           "type": "hero",
           "visible": true,
           "eyebrow": "Seoul, Korea",
-          "headline": "Hi, I'm Chanho.",
-          "sub": "13 years of baseball. Now I'm crossing things off my list, on camera, in English."
+          "headline": " Chanho Park",
+          "sub": "I played baseball for 13 years  (2011~2024) --> I speak English, Korean |\nMajored in Media (Marketing & Broadcasting) | Making content to achieve my goals and dream life."
         },
         {
           "id": "me-now",
@@ -46,24 +46,24 @@
           "title": "Right now",
           "items": [
             {
-              "label": "Series",
-              "text": "0 to 10K followers in 100 days, posted on Instagram.",
-              "url": "https://www.instagram.com/icbc/",
-              "badge": "Day __ of 100",
-              "placeholder": true
+              "label": "Building an app",
+              "text": "Building an app with no coding experience. ",
+              "url": "https://www.instagram.com/icbc?jplx=NTNuZTg5ZWhkYzh0&utm_source=qr",
+              "badge": "Mantra app",
+              "placeholder": false
             },
             {
-              "label": "Live",
-              "text": "TikTok LIVE every day, about 4 hours, in English. Come say hi in the chat.",
-              "url": "",
-              "badge": "Daily",
-              "placeholder": true
+              "label": "personal brand",
+              "text": "Is it possible to get 10K followers?\nHow to make better content?",
+              "url": "https://www.instagram.com/icbc?jplx=NTNuZTg5ZWhkYzh0&utm_source=qr",
+              "badge": "Contents",
+              "placeholder": false
             },
             {
-              "label": "Building",
-              "text": "DoubleDay, my app.",
-              "url": "https://doubleday.app",
-              "badge": ""
+              "label": "What's your dream",
+              "text": "I wrote 100 goals, my desired life. I'm sharing the process to achieve them.",
+              "url": "https://www.instagram.com/icbc?jplx=NTNuZTg5ZWhkYzh0&utm_source=qr",
+              "badge": "Good Life"
             }
           ]
         },
@@ -81,65 +81,49 @@
               "note": "Main account"
             },
             {
-              "label": "TikTok",
-              "handle": "@your-handle",
-              "url": "",
-              "note": "Daily live",
-              "placeholder": true
+              "label": "TikTok (Live Streaming)",
+              "handle": "@prkchanho",
+              "url": "https://www.tiktok.com/@prkchanho?_r=1&_t=ZS-9BrBm9fzJRs",
+              "note": "I do Live Streaming here ",
+              "placeholder": false
             },
             {
               "label": "YouTube",
               "handle": "Coming soon",
               "url": "",
-              "note": "",
-              "placeholder": true
-            },
-            {
-              "label": "DoubleDay",
-              "handle": "doubleday.app",
-              "url": "https://doubleday.app",
-              "note": "My app"
+              "note": "I will post longer videos here",
+              "placeholder": false
             },
             {
               "label": "Instagram",
               "handle": "@wolhyu",
               "url": "https://www.instagram.com/wolhyu/",
-              "note": "Built"
-            },
-            {
-              "label": "Instagram",
-              "handle": "@yaguwang.official",
-              "url": "https://www.instagram.com/yaguwang.official/",
-              "note": "Built"
+              "note": "My first brand for baseball players in Korea. Sharing my thoughts and questions."
             }
-          ]
+          ],
+          "tag": ""
         },
         {
           "id": "me-list",
           "type": "list",
           "visible": true,
           "title": "The list",
-          "intro": "Things I said I'd do. Checked ones are done.",
+          "intro": "Things I said I WILL  do. Checked ones are done.",
           "items": [
             {
-              "text": "Play baseball for 13 seasons",
-              "done": true,
-              "note": "2011 to 2024"
-            },
-            {
-              "text": "Go from 98kg to 68kg",
+              "text": "Diet (98kg to 68kg)",
               "done": true,
               "note": ""
             },
             {
-              "text": "Build my own app",
-              "done": true,
-              "note": "DoubleDay"
-            },
-            {
               "text": "Hit 10K followers in 100 days",
               "done": false,
-              "note": "In progress"
+              "note": "Currently at 2K"
+            },
+            {
+              "text": "Launch my own app",
+              "done": false,
+              "note": "DoubleDay"
             },
             {
               "text": "Add your next list item here",
@@ -147,7 +131,8 @@
               "note": "",
               "placeholder": true
             }
-          ]
+          ],
+          "tag": " "
         },
         {
           "id": "me-promos",
@@ -156,45 +141,14 @@
           "title": "Codes and deals",
           "items": [
             {
-              "brand": "Brand name",
-              "code": "CHANHO10",
-              "text": "Example promo. Replace or delete in the admin.",
+              "brand": "No brand deal yet",
+              "code": "X",
+              "text": "Don't have any code. One day you'll find some good deals here.",
               "url": "",
-              "placeholder": true
+              "placeholder": false
             }
           ],
           "tag": "CODES"
-        },
-        {
-          "id": "me-videos",
-          "type": "gallery",
-          "visible": true,
-          "title": "Latest videos",
-          "columns": 3,
-          "items": [
-            {
-              "title": "Day 1 of 100",
-              "subtitle": "Instagram Reel",
-              "url": "",
-              "image": "",
-              "placeholder": true
-            },
-            {
-              "title": "Video title",
-              "subtitle": "TikTok",
-              "url": "",
-              "image": "",
-              "placeholder": true
-            },
-            {
-              "title": "Video title",
-              "subtitle": "Instagram Reel",
-              "url": "",
-              "image": "",
-              "placeholder": true
-            }
-          ],
-          "tag": "WATCH"
         }
       ]
     },
