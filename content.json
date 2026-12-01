@@ -124,12 +124,6 @@
               "text": "Launch my own app",
               "done": false,
               "note": "DoubleDay"
-            },
-            {
-              "text": "Add your next list item here",
-              "done": false,
-              "note": "",
-              "placeholder": true
             }
           ],
           "tag": " "
