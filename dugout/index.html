@@ -150,7 +150,7 @@ button { cursor: pointer; }
     services: { name: "제공 서비스", fields: [["title", "섹션 제목"]], item: [["title", "서비스"], ["text", "설명", "area"]], blank: { title: "", text: "" } },
     timeline: { name: "이력(타임라인)", fields: [["title", "섹션 제목"]], item: [["when", "기간"], ["title", "제목"], ["text", "설명", "area"]], blank: { when: "", title: "", text: "" } },
     text:     { name: "자유 글", fields: [["title", "섹션 제목"], ["body", "본문", "area"]] },
-    contact:  { name: "연락하기", fields: [["title", "섹션 제목"], ["text", "설명", "area"], ["email", "이메일"], ["cvUrl", "CV/이력서 PDF 링크", "image"], ["cvLabel", "CV 버튼 글자"]] }
+    contact:  { name: "연락하기", fields: [["title", "섹션 제목"], ["text", "설명", "area"], ["email", "이메일"], ["button", "이메일 버튼 글자"], ["subject", "메일 제목 (자동 입력)"], ["brief", "메일 본문 양식 (한 줄에 하나, '항목:' 형식이면 사이트에 체크리스트로 표시)", "area"], ["cvUrl", "CV/이력서 PDF 링크", "image"], ["cvLabel", "CV 버튼 글자"]] }
   };
 
   var c = null, liveStr = "", history = [], tab = "me", open = {};

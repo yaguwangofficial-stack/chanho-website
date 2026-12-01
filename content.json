@@ -81,6 +81,12 @@
               "note": "Main account"
             },
             {
+              "label": "Brands",
+              "handle": "Work with me",
+              "url": "#work",
+              "note": "Media kit and contact"
+            },
+            {
               "label": "TikTok",
               "handle": "@your-handle",
               "url": "",
@@ -214,7 +220,7 @@
           "type": "stats",
           "visible": true,
           "title": "The numbers",
-          "asOf": "As of 2026-11-22. Update before sending to a brand.",
+          "asOf": "As of 2026-11-25. Update before sending to a brand.",
           "items": [
             {
               "label": "Baseball seasons",
@@ -226,11 +232,11 @@
             },
             {
               "label": "IG followers (@icbc)",
-              "value": "933"
+              "value": "1,409"
             },
             {
               "label": "IG views, 30 days",
-              "value": "122K"
+              "value": "184K"
             },
             {
               "label": "Live hours / day",
@@ -262,8 +268,7 @@
             },
             {
               "title": "Rates",
-              "text": "Add your rate card or 'Rates on request'.",
-              "placeholder": true
+              "text": "Rates on request. Send your brief and I'll reply with a quote within 48 hours."
             }
           ]
         },
@@ -337,11 +342,14 @@
           "type": "contact",
           "visible": true,
           "title": "Let's work",
-          "text": "Tell me about your brand and what you have in mind. I reply within 48 hours.",
+          "text": "Brand deals, sponsored reels and LIVE features. Send a short brief and I reply within 48 hours.",
           "email": "hello@your-domain.com",
           "cvUrl": "",
           "cvLabel": "Download CV (PDF)",
-          "placeholder": true
+          "placeholder": true,
+          "button": "Send a brief",
+          "subject": "Collab inquiry: [Brand name]",
+          "brief": "Brand and product: \nWhat you need (reel / TikTok / LIVE mention): \nTimeline: \nBudget: \nUsage rights / whitelisting: \nLinks: "
         }
       ]
     }

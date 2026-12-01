@@ -249,6 +249,8 @@ a.tile:hover { transform: translateY(-4px); border-color: var(--ink); }
 .contact > * { position: relative; }
 .contact .eyebrow { color: color-mix(in srgb, var(--bg) 60%, transparent); }
 .contact h2 { font-family: var(--display); text-transform: var(--display-case); font-weight: var(--display-weight); letter-spacing: var(--display-track); font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.15; margin: 10px 0 12px; }
+.contact .brief { list-style: none; padding: 0; margin: -8px auto 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 52ch; }
+.contact .brief li { font-size: .85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent); color: color-mix(in srgb, var(--bg) 85%, transparent); }
 .contact p { color: color-mix(in srgb, var(--bg) 72%, transparent); max-width: 44ch; margin: 0 auto 24px; line-height: 1.9; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
 .btn { font: 700 14px var(--sans); padding: 12px 22px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; transition: opacity .2s; }
