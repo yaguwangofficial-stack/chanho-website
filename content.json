@@ -160,8 +160,8 @@
           "type": "hero",
           "visible": true,
           "eyebrow": "For brands and partners",
-          "headline": "Chanho Park",
-          "sub": "Creator based in Seoul. Former baseball player with 13 competitive seasons. English-first short-form and daily live streams for a global audience."
+          "headline": "My name is Chanho Park",
+          "sub": "Creator based in Seoul. Studied in OC, USA Former baseball player for 13 years. Majored in media studies. English-first short-form and daily live streams for a global audience."
         },
         {
           "id": "work-stats",
@@ -171,24 +171,24 @@
           "asOf": "As of 2026-11-22. Update before sending to a brand.",
           "items": [
             {
+              "label": "age",
+              "value": "26"
+            },
+            {
               "label": "Baseball seasons",
               "value": "13"
             },
             {
-              "label": "Years training",
-              "value": "15"
-            },
-            {
               "label": "IG followers (@icbc)",
-              "value": "933"
+              "value": "2k"
             },
             {
-              "label": "IG views, 30 days",
-              "value": "122K"
+              "label": "IG views,  last 30 days",
+              "value": "250K"
             },
             {
-              "label": "Live hours / day",
-              "value": "~4"
+              "label": "Live streaming hours ",
+              "value": "200k+"
             },
             {
               "label": "Languages",
@@ -200,7 +200,7 @@
           "id": "work-services",
           "type": "services",
           "visible": true,
-          "title": "What I can do for you",
+          "title": "What I can do ",
           "items": [
             {
               "title": "Short-form integrations",
@@ -215,9 +215,9 @@
               "text": "Training, nutrition and daily life in Korea, from someone who has trained for 15 years."
             },
             {
-              "title": "Rates",
-              "text": "Add your rate card or 'Rates on request'.",
-              "placeholder": true
+              "title": "Review",
+              "text": "Product review including software, skin care, restaurant, accommodations etc",
+              "placeholder": false
             }
           ]
         },
@@ -228,39 +228,23 @@
           "title": "Resume",
           "items": [
             {
-              "when": "2026 –",
-              "title": "Full-time creator",
-              "text": "0 to 10K in 100 days series on Instagram. Daily TikTok LIVE, signed with a live agency."
-            },
-            {
-              "when": "2024 –",
-              "title": "Bodybuilding",
-              "text": "Moved from baseball to bodybuilding. 98kg to 68kg."
-            },
-            {
               "when": "2011 – 2024",
               "title": "Baseball player",
-              "text": "13 competitive seasons. Discipline first, everything else second."
+              "text": "13 competitive seasons. In Korea, USA, currently training for fun."
             },
             {
-              "when": "Year",
-              "title": "Built DoubleDay",
-              "text": "My own app. doubleday.app",
-              "placeholder": true
+              "when": "2026 –",
+              "title": "Content Creator",
+              "text": "Instagram. Daily TikTok LIVE, YouTube."
             },
             {
-              "when": "Year",
-              "title": "Built @wolhyu and @yaguwang.official",
-              "text": "Grew my own pages, starting with a baseball page at 19.",
-              "placeholder": true
-            },
-            {
-              "when": "Year",
+              "when": "2020~2026",
               "title": "Education",
-              "text": "Studied abroad. Add school and years.",
-              "placeholder": true
+              "text": "Orange Coast College, California, USA Kyungpook National University, Daegu, Korea Media communication (Marketing)",
+              "placeholder": false
             }
-          ]
+          ],
+          "tag": "what I've done"
         },
         {
           "id": "work-portfolio",
@@ -270,18 +254,11 @@
           "columns": 2,
           "items": [
             {
-              "title": "Project or campaign",
-              "subtitle": "Brand · Format · Result",
+              "title": "Looking for Project or campaign",
+              "subtitle": "",
               "url": "",
               "image": "",
-              "placeholder": true
-            },
-            {
-              "title": "Project or campaign",
-              "subtitle": "Brand · Format · Result",
-              "url": "",
-              "image": "",
-              "placeholder": true
+              "placeholder": false
             }
           ],
           "tag": "PORTFOLIO"
@@ -292,10 +269,10 @@
           "visible": true,
           "title": "Let's work",
           "text": "Tell me about your brand and what you have in mind. I reply within 48 hours.",
-          "email": "hello@your-domain.com",
+          "email": "chanhopaak@gmail.com",
           "cvUrl": "",
           "cvLabel": "Download CV (PDF)",
-          "placeholder": true
+          "placeholder": false
         }
       ]
     }
