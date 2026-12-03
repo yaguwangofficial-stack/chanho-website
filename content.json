@@ -19,13 +19,13 @@
     "avatar": ""
   },
   "gate": {
-    "eyebrow": "Chanho Park",
-    "title": "Life is Short",
+    "eyebrow": "Hello, this is",
+    "title": "Chanho Park",
     "question": "Who's visiting?",
     "personalLabel": "who am I ?",
-    "personalSub": "Socials, what I'm doing now, live streams, links",
+    "personalSub": "what I'm doing now, products, links",
     "workLabel": "Work with me",
-    "workSub": "For brands and collab: My resume, portfolio, services"
+    "workSub": "For brands and collab: My resume, portfolio"
   },
   "tracks": {
     "me": {
@@ -79,12 +79,6 @@
               "handle": "@icbc",
               "url": "https://www.instagram.com/icbc/",
               "note": "Main account"
-            },
-            {
-              "label": "Brands",
-              "handle": "Work with me",
-              "url": "#work",
-              "note": "Media kit and contact"
             },
             {
               "label": "TikTok (Live Streaming)",
@@ -269,13 +263,10 @@
           "visible": true,
           "title": "Let's work",
           "text": "Tell me about your brand and what you have in mind. I reply within 48 hours.",
-          "email": "chanhopark.collab@gmail.com",
+          "email": "chanhopaak@gmail.com",
           "cvUrl": "",
           "cvLabel": "Download CV (PDF)",
-          "placeholder": false,
-          "button": "Send a brief",
-          "subject": "Collab inquiry: [Brand name]",
-          "brief": "Brand and product: \nWhat you need (reel / TikTok / LIVE mention): \nTimeline: \nBudget: \nUsage rights / whitelisting: \nLinks: "
+          "placeholder": false
         }
       ]
     }
