@@ -162,7 +162,7 @@
           "type": "stats",
           "visible": true,
           "title": "The numbers",
-          "asOf": "As of 2026-11-22. Update before sending to a brand.",
+          "asOf": "As of 2026-12-03.",
           "items": [
             {
               "label": "age",
@@ -174,11 +174,11 @@
             },
             {
               "label": "IG followers (@icbc)",
-              "value": "2k"
+              "value": "2.3K"
             },
             {
               "label": "IG views,  last 30 days",
-              "value": "250K"
+              "value": "328K"
             },
             {
               "label": "Live streaming hours ",
