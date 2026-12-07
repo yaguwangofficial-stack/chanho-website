@@ -182,36 +182,43 @@
       "</div></div>";
   }
 
-  /* Front page: a link-in-bio hub styled as the contents page of a field guide. */
+  /* Front page: a simple link-in-bio hub. Photo, short intro, social links,
+     then work and "coming soon" further down. */
+  var ICONS = {
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="f"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" class="f"/></svg>'
+  };
   function hub(c) {
     var h = c.hub || {};
     var p = c.profile || {};
-    var av = safeUrl(p.avatar);
-    var year = new Date().getFullYear();
-    var links = (h.links || []).filter(function (it) { return it && it.label; });
-    var socials = (h.socials || []).filter(function (it) { return it && it.label && safeUrl(it.url); });
+    var cover = safeUrl(h.cover), av = safeUrl(h.avatar || p.avatar);
+    var d = 0;
+    function rv() { d++; return ' style="--d:' + d + '"'; }
     var out = '<div class="hub"><div class="hub-in">' +
-      '<header class="hub-top hub-rv"><a href="#" class="hub-mark">' + esc((c.settings && c.settings.masthead) || "CHANHO") + "</a>" +
-      '<span class="hub-meta">' + esc(p.location || "") + "</span></header>" +
-      '<section class="hub-cover">' +
-      (av ? '<img class="hub-portrait hub-rv" src="' + esc(av) + '" alt="' + esc(p.name || "") + '">' : "") +
-      (h.eyebrow ? '<p class="hub-eyebrow hub-rv">' + esc(h.eyebrow) + "</p>" : "") +
-      '<h1 class="hub-title hub-rv">' + esc(h.title || p.name || "") + "</h1>" +
-      (h.intro ? '<p class="hub-intro hub-rv">' + esc(h.intro) + "</p>" : "") +
-      "</section>" +
-      '<div class="hub-label hub-rv"><span>' + esc(h.contentsLabel || "Contents") + '</span><i></i><span>' + pad(links.length) + "</span></div>" +
-      '<ol class="hub-list">' + links.map(function (it, i) {
-        var inner = '<span class="hub-no">' + pad(i + 1) + "</span>" +
-          '<span class="hub-txt"><b>' + esc(it.label) + "</b>" + (it.sub ? "<small>" + esc(it.sub) + "</small>" : "") + "</span>" +
-          (it.badge ? '<span class="hub-badge">' + esc(it.badge) + "</span>" : "") +
-          '<span class="hub-go" aria-hidden="true"></span>';
-        return '<li class="hub-rv" style="--d:' + (i + 4) + '">' + link(it.url, "hub-link" + (it.featured ? " is-featured" : "") + ph(it), inner) + "</li>";
-      }).join("") + "</ol>" +
-      '<footer class="hub-foot hub-rv" style="--d:' + (links.length + 4) + '">' +
-      '<nav class="hub-social">' + socials.map(function (it) { return link(it.url, "", esc(it.label)); }).join("") +
-      '<a href="#me">' + esc(h.aboutLabel || "More about me") + "</a></nav>" +
-      '<p class="hub-sign">&copy; ' + year + " " + esc(p.name || "") + "</p></footer>" +
-      "</div></div>";
+      '<header class="hub-head">' +
+      (cover ? '<div class="hub-cover hub-rv"' + rv() + '><img src="' + esc(cover) + '" alt=""></div>' : "") +
+      (av ? '<img class="hub-avatar hub-rv' + (cover ? "" : " solo") + '"' + rv() + ' src="' + esc(av) + '" alt="' + esc(h.name || p.name || "") + '">' : "") +
+      '<h1 class="hub-name hub-rv"' + rv() + ">" + esc(h.name || p.name || "") + "</h1>" +
+      (h.eyebrow ? '<p class="hub-loc hub-rv"' + rv() + ">" + esc(h.eyebrow) + "</p>" : "") +
+      (h.intro ? '<p class="hub-intro hub-rv"' + rv() + ">" + esc(h.intro) + "</p>" : "") +
+      "</header>";
+    (h.sections || []).forEach(function (sec) {
+      var links = (sec.links || []).filter(function (it) { return it && it.label; });
+      if (!links.length) return;
+      out += '<section class="hub-sec">' + (sec.title ? '<h2 class="hub-label hub-rv"' + rv() + "><span>" + esc(sec.title) + "</span><i></i></h2>" : "") +
+        '<ul class="hub-list">' + links.map(function (it) {
+          var ic = ICONS[it.icon] || "";
+          var inner = (ic ? '<span class="hub-ic">' + ic + "</span>" : "") +
+            '<span class="hub-txt"><b>' + esc(it.label) + "</b>" + (it.sub ? "<small>" + esc(it.sub) + "</small>" : "") + "</span>" +
+            (it.badge ? '<span class="hub-badge">' + esc(it.badge) + "</span>" : "") +
+            (safeUrl(it.url) ? '<span class="hub-go" aria-hidden="true"></span>' : "");
+          var cls = "hub-link" + (it.featured ? " is-featured" : "") + (safeUrl(it.url) ? "" : " is-off") + (ic ? "" : " no-ic") + ph(it);
+          return '<li class="hub-rv"' + rv() + ">" + link(it.url, cls, inner) + "</li>";
+        }).join("") + "</ul></section>";
+    });
+    out += '<footer class="hub-foot hub-rv"' + rv() + '><a href="#me">' + esc(h.aboutLabel || "More about me") + " &rarr;</a>" +
+      '<p class="hub-sign">&copy; ' + new Date().getFullYear() + " " + esc(h.name || p.name || "") + "</p></footer></div></div>";
     return out;
   }
 
