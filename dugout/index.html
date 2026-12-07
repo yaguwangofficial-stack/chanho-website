@@ -320,30 +320,28 @@ button { cursor: pointer; }
   });
 
   /* ---------- gate / look / publish tabs ---------- */
-  var HUB_LINK = [["label", "버튼 제목"], ["sub", "한 줄 설명", "area"], ["badge", "오른쪽 표시 (가격, Free 등)"], ["url", "링크 (https://, mailto:, #work 등)"], ["featured", "강조 (검은 카드로 크게)", "check"]];
+  var HUB_LINK = [["icon", "아이콘", "select", [["", "없음"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"]]], ["label", "버튼 제목"], ["sub", "작은 설명"], ["badge", "오른쪽 표시 (Soon 등)"], ["url", "링크 (비우면 '준비 중' 점선 칸)"], ["featured", "강조 (검은 칸)", "check"]];
   function hubDefault() {
-    return { eyebrow: "A field guide by Chanho Park", title: "How to live a good life", intro: "", contentsLabel: "Start here", links: [], socials: [], aboutLabel: "More about me" };
+    return { cover: "", avatar: "", name: "Chanho Park", eyebrow: "", intro: "", sections: [], aboutLabel: "More about me" };
   }
   function renderGate() {
     if (!c.hub) c.hub = hubDefault();
-    var h = c.hub, ls = h.links = h.links || [], ss = h.socials = h.socials || [];
-    var H = [["eyebrow", "작은 윗글"], ["title", "큰 제목"], ["intro", "소개 문장", "area"], ["contentsLabel", "버튼 목록 위 라벨"], ["aboutLabel", "개인 페이지로 가는 링크 글자"]];
-    var out = '<p class="help">인스타 바이오 링크(chanho.blog)를 누르면 바로 보이는 첫 화면이에요. 버튼은 3~4개가 가장 좋아요. 브랜드에게는 주소 뒤에 #work를 붙여 보내면 미디어킷이 바로 열려요.</p>' +
-      H.map(function (f) { return fieldHTML(["hub", f[0]], f, h[f[0]]); }).join("") +
-      '<h3 style="margin:18px 0 8px">버튼</h3><div class="items">';
-    ls.forEach(function (it, j) {
-      out += '<div class="item" data-list="links" data-j="' + j + '"><div class="item-h"><b>#' + (j + 1) + "</b>" +
-        '<button class="icon" data-act="hup" aria-label="위로">↑</button><button class="icon" data-act="hdown" aria-label="아래로">↓</button><button class="icon danger" data-act="hdel" aria-label="삭제">×</button></div>' +
-        HUB_LINK.map(function (f) { return fieldHTML(["hub", "links", j, f[0]], f, it[f[0]]); }).join("") + "</div>";
+    var h = c.hub, secs = h.sections = h.sections || [];
+    var H = [["cover", "큰 사진", "image"], ["avatar", "동그란 프로필 사진", "image"], ["name", "이름"], ["eyebrow", "이름 아래 작은 글씨"], ["intro", "짧은 소개", "area"], ["aboutLabel", "맨 아래 개인 페이지 링크 글자"]];
+    var out = '<p class="help">인스타 바이오 링크(chanho.blog)를 누르면 바로 보이는 첫 화면이에요. 링크를 비워두면 누를 수 없는 "준비 중" 칸이 돼요. 브랜드에게는 주소 뒤에 #work를 붙여 보내면 미디어킷이 바로 열려요.</p>' +
+      H.map(function (f) { return fieldHTML(["hub", f[0]], f, h[f[0]]); }).join("");
+    secs.forEach(function (sec, i) {
+      out += '<div class="sec" data-hs="' + i + '"><div class="sec-h"><span class="ty">묶음</span><span class="nm">' + esc(sec.title || "(제목 없음)") + '</span>' +
+        '<button class="icon" data-act="hsup" aria-label="위로">↑</button><button class="icon" data-act="hsdown" aria-label="아래로">↓</button><button class="icon danger" data-act="hsdel" aria-label="묶음 삭제">×</button></div><div class="sec-b">' +
+        fieldHTML(["hub", "sections", i, "title"], ["title", "묶음 제목"], sec.title) + '<div class="items">';
+      (sec.links = sec.links || []).forEach(function (it, j) {
+        out += '<div class="item" data-j="' + j + '"><div class="item-h"><b>#' + (j + 1) + "</b>" +
+          '<button class="icon" data-act="hup" aria-label="위로">↑</button><button class="icon" data-act="hdown" aria-label="아래로">↓</button><button class="icon danger" data-act="hdel" aria-label="삭제">×</button></div>' +
+          HUB_LINK.map(function (f) { return fieldHTML(["hub", "sections", i, "links", j, f[0]], f, it[f[0]]); }).join("") + "</div>";
+      });
+      out += '</div><div class="add"><button class="btn" data-act="hadd">+ 버튼 추가</button></div></div></div>';
     });
-    out += '</div><div class="add"><button class="btn" data-act="hadd" data-list="links">+ 버튼 추가</button></div>' +
-      '<h3 style="margin:18px 0 8px">아래 작은 소셜 링크</h3><div class="items">';
-    ss.forEach(function (it, j) {
-      out += '<div class="item" data-list="socials" data-j="' + j + '"><div class="item-h"><b>#' + (j + 1) + "</b>" +
-        '<button class="icon" data-act="hup" aria-label="위로">↑</button><button class="icon" data-act="hdown" aria-label="아래로">↓</button><button class="icon danger" data-act="hdel" aria-label="삭제">×</button></div>' +
-        fieldHTML(["hub", "socials", j, "label"], ["label", "이름"], it.label) + fieldHTML(["hub", "socials", j, "url"], ["url", "링크"], it.url) + "</div>";
-    });
-    out += '</div><div class="add"><button class="btn" data-act="hadd" data-list="socials">+ 소셜 추가</button></div>';
+    out += '<div class="add"><button class="btn primary" data-act="hsadd">+ 묶음 추가</button></div>';
     pane.innerHTML = out;
     setRoute("");
   }
@@ -385,12 +383,18 @@ button { cursor: pointer; }
       '<label class="field"><span>붙여넣기 칸</span><textarea id="importBox" placeholder="{ ... }"></textarea></label><div class="msg" id="bkMsg"></div></div>';
   }
   function otherAction(act, b) {
-    if (/^h(up|down|del|add)$/.test(act) && c.hub) {
-      var el = b.closest("[data-list]"), key = el.getAttribute("data-list"), arr = c.hub[key] = c.hub[key] || [];
-      var j = +(b.closest(".item") || el).getAttribute("data-j");
-      if (act === "hadd") arr.push(key === "links" ? { label: "", sub: "", badge: "", url: "", featured: false } : { label: "", url: "" });
-      else if (act === "hdel") arr.splice(j, 1);
-      else { var t = j + (act === "hup" ? -1 : 1); if (t >= 0 && t < arr.length) { var x = arr.splice(j, 1)[0]; arr.splice(t, 0, x); } }
+    if (/^hs?(up|down|del|add)$/.test(act) && c.hub) {
+      var secs = c.hub.sections = c.hub.sections || [];
+      var mv = function (arr, a, d) { var t = a + d; if (t >= 0 && t < arr.length) { var x = arr.splice(a, 1)[0]; arr.splice(t, 0, x); } };
+      if (act === "hsadd") secs.push({ title: "New", links: [{ icon: "", label: "", sub: "", badge: "", url: "", featured: false }] });
+      else {
+        var se = b.closest("[data-hs]"), i = +se.getAttribute("data-hs"), sec = secs[i];
+        if (act === "hsup") mv(secs, i, -1);
+        else if (act === "hsdown") mv(secs, i, 1);
+        else if (act === "hsdel") secs.splice(i, 1);
+        else if (act === "hadd") sec.links.push({ icon: "", label: "", sub: "", badge: "", url: "", featured: false });
+        else { var j = +b.closest(".item").getAttribute("data-j"); if (act === "hdel") sec.links.splice(j, 1); else mv(sec.links, j, act === "hup" ? -1 : 1); }
+      }
       return changed({ rerender: true });
     }
     if (act === "publish") return publish();
