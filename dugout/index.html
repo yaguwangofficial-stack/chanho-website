@@ -112,7 +112,7 @@ button { cursor: pointer; }
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" data-tab="me" aria-selected="true">개인 페이지</button>
       <button role="tab" data-tab="work" aria-selected="false">브랜드 페이지</button>
-      <button role="tab" data-tab="gate" aria-selected="false">첫 화면 팝업</button>
+      <button role="tab" data-tab="gate" aria-selected="false">첫 화면 (링크)</button>
       <button role="tab" data-tab="look" aria-selected="false">디자인</button>
       <button role="tab" data-tab="publish" aria-selected="false">게시</button>
     </div>
@@ -121,7 +121,7 @@ button { cursor: pointer; }
   <section class="stage">
     <div class="stage-bar">
       <div class="seg" id="route">
-        <button data-hash="" aria-pressed="false">팝업</button>
+        <button data-hash="" aria-pressed="false">첫 화면</button>
         <button data-hash="me" aria-pressed="true">개인</button>
         <button data-hash="work" aria-pressed="false">브랜드</button>
       </div>
@@ -320,10 +320,31 @@ button { cursor: pointer; }
   });
 
   /* ---------- gate / look / publish tabs ---------- */
+  var HUB_LINK = [["label", "버튼 제목"], ["sub", "한 줄 설명", "area"], ["badge", "오른쪽 표시 (가격, Free 등)"], ["url", "링크 (https://, mailto:, #work 등)"], ["featured", "강조 (검은 카드로 크게)", "check"]];
+  function hubDefault() {
+    return { eyebrow: "A field guide by Chanho Park", title: "How to live a good life", intro: "", contentsLabel: "Start here", links: [], socials: [], aboutLabel: "More about me" };
+  }
   function renderGate() {
-    var G = [["eyebrow", "작은 윗글"], ["title", "큰 문장"], ["question", "질문"], ["personalLabel", "개인 버튼 제목"], ["personalSub", "개인 버튼 설명", "area"], ["workLabel", "브랜드 버튼 제목"], ["workSub", "브랜드 버튼 설명", "area"]];
-    pane.innerHTML = '<p class="help">링크를 처음 누른 사람이 보는 선택 화면이에요. 인스타 바이오에는 기본 주소를, 브랜드에게는 주소 뒤에 #work를 붙여 보내면 팝업 없이 바로 브랜드 페이지가 열려요.</p>' +
-      G.map(function (f) { return fieldHTML(["gate", f[0]], f, c.gate[f[0]]); }).join("");
+    if (!c.hub) c.hub = hubDefault();
+    var h = c.hub, ls = h.links = h.links || [], ss = h.socials = h.socials || [];
+    var H = [["eyebrow", "작은 윗글"], ["title", "큰 제목"], ["intro", "소개 문장", "area"], ["contentsLabel", "버튼 목록 위 라벨"], ["aboutLabel", "개인 페이지로 가는 링크 글자"]];
+    var out = '<p class="help">인스타 바이오 링크(chanho.blog)를 누르면 바로 보이는 첫 화면이에요. 버튼은 3~4개가 가장 좋아요. 브랜드에게는 주소 뒤에 #work를 붙여 보내면 미디어킷이 바로 열려요.</p>' +
+      H.map(function (f) { return fieldHTML(["hub", f[0]], f, h[f[0]]); }).join("") +
+      '<h3 style="margin:18px 0 8px">버튼</h3><div class="items">';
+    ls.forEach(function (it, j) {
+      out += '<div class="item" data-list="links" data-j="' + j + '"><div class="item-h"><b>#' + (j + 1) + "</b>" +
+        '<button class="icon" data-act="hup" aria-label="위로">↑</button><button class="icon" data-act="hdown" aria-label="아래로">↓</button><button class="icon danger" data-act="hdel" aria-label="삭제">×</button></div>' +
+        HUB_LINK.map(function (f) { return fieldHTML(["hub", "links", j, f[0]], f, it[f[0]]); }).join("") + "</div>";
+    });
+    out += '</div><div class="add"><button class="btn" data-act="hadd" data-list="links">+ 버튼 추가</button></div>' +
+      '<h3 style="margin:18px 0 8px">아래 작은 소셜 링크</h3><div class="items">';
+    ss.forEach(function (it, j) {
+      out += '<div class="item" data-list="socials" data-j="' + j + '"><div class="item-h"><b>#' + (j + 1) + "</b>" +
+        '<button class="icon" data-act="hup" aria-label="위로">↑</button><button class="icon" data-act="hdown" aria-label="아래로">↓</button><button class="icon danger" data-act="hdel" aria-label="삭제">×</button></div>' +
+        fieldHTML(["hub", "socials", j, "label"], ["label", "이름"], it.label) + fieldHTML(["hub", "socials", j, "url"], ["url", "링크"], it.url) + "</div>";
+    });
+    out += '</div><div class="add"><button class="btn" data-act="hadd" data-list="socials">+ 소셜 추가</button></div>';
+    pane.innerHTML = out;
     setRoute("");
   }
   function renderLook() {
@@ -363,7 +384,15 @@ button { cursor: pointer; }
       '<div class="row"><button class="btn" data-act="copyjson">전체 내용 복사</button><button class="btn" data-act="importjson">붙여넣은 내용으로 바꾸기</button></div>' +
       '<label class="field"><span>붙여넣기 칸</span><textarea id="importBox" placeholder="{ ... }"></textarea></label><div class="msg" id="bkMsg"></div></div>';
   }
-  function otherAction(act) {
+  function otherAction(act, b) {
+    if (/^h(up|down|del|add)$/.test(act) && c.hub) {
+      var el = b.closest("[data-list]"), key = el.getAttribute("data-list"), arr = c.hub[key] = c.hub[key] || [];
+      var j = +(b.closest(".item") || el).getAttribute("data-j");
+      if (act === "hadd") arr.push(key === "links" ? { label: "", sub: "", badge: "", url: "", featured: false } : { label: "", url: "" });
+      else if (act === "hdel") arr.splice(j, 1);
+      else { var t = j + (act === "hup" ? -1 : 1); if (t >= 0 && t < arr.length) { var x = arr.splice(j, 1)[0]; arr.splice(t, 0, x); } }
+      return changed({ rerender: true });
+    }
     if (act === "publish") return publish();
     if (act === "reload") return loadLive(true);
     if (act === "ghsave") {

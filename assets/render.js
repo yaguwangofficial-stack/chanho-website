@@ -182,6 +182,39 @@
       "</div></div>";
   }
 
+  /* Front page: a link-in-bio hub styled as the contents page of a field guide. */
+  function hub(c) {
+    var h = c.hub || {};
+    var p = c.profile || {};
+    var av = safeUrl(p.avatar);
+    var year = new Date().getFullYear();
+    var links = (h.links || []).filter(function (it) { return it && it.label; });
+    var socials = (h.socials || []).filter(function (it) { return it && it.label && safeUrl(it.url); });
+    var out = '<div class="hub"><div class="hub-in">' +
+      '<header class="hub-top hub-rv"><a href="#" class="hub-mark">' + esc((c.settings && c.settings.masthead) || "CHANHO") + "</a>" +
+      '<span class="hub-meta">' + esc(p.location || "") + "</span></header>" +
+      '<section class="hub-cover">' +
+      (av ? '<img class="hub-portrait hub-rv" src="' + esc(av) + '" alt="' + esc(p.name || "") + '">' : "") +
+      (h.eyebrow ? '<p class="hub-eyebrow hub-rv">' + esc(h.eyebrow) + "</p>" : "") +
+      '<h1 class="hub-title hub-rv">' + esc(h.title || p.name || "") + "</h1>" +
+      (h.intro ? '<p class="hub-intro hub-rv">' + esc(h.intro) + "</p>" : "") +
+      "</section>" +
+      '<div class="hub-label hub-rv"><span>' + esc(h.contentsLabel || "Contents") + '</span><i></i><span>' + pad(links.length) + "</span></div>" +
+      '<ol class="hub-list">' + links.map(function (it, i) {
+        var inner = '<span class="hub-no">' + pad(i + 1) + "</span>" +
+          '<span class="hub-txt"><b>' + esc(it.label) + "</b>" + (it.sub ? "<small>" + esc(it.sub) + "</small>" : "") + "</span>" +
+          (it.badge ? '<span class="hub-badge">' + esc(it.badge) + "</span>" : "") +
+          '<span class="hub-go" aria-hidden="true"></span>';
+        return '<li class="hub-rv" style="--d:' + (i + 4) + '">' + link(it.url, "hub-link" + (it.featured ? " is-featured" : "") + ph(it), inner) + "</li>";
+      }).join("") + "</ol>" +
+      '<footer class="hub-foot hub-rv" style="--d:' + (links.length + 4) + '">' +
+      '<nav class="hub-social">' + socials.map(function (it) { return link(it.url, "", esc(it.label)); }).join("") +
+      '<a href="#me">' + esc(h.aboutLabel || "More about me") + "</a></nav>" +
+      '<p class="hub-sign">&copy; ' + year + " " + esc(p.name || "") + "</p></footer>" +
+      "</div></div>";
+    return out;
+  }
+
   function track(c, key) {
     var t = (c.tracks || {})[key] || { sections: [] };
     var other = key === "me" ? "work" : "me";
@@ -253,7 +286,8 @@
       applyTheme(c);
       var h = (location.hash || "").replace("#", "");
       var isTrack = h === "me" || h === "work";
-      root.innerHTML = isTrack ? track(c, h) : gate(c);
+      root.innerHTML = isTrack ? track(c, h) : (c.hub ? hub(c) : gate(c));
+      document.body.classList.toggle("on-hub", !isTrack && !!c.hub);
       if (isTrack) { bindRails(root); observe(root); }
     }
     if (!root.__cpBound) {
