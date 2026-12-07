@@ -278,3 +278,108 @@ footer.site a { border-bottom: 1px solid var(--dim); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js-rv .rv:not(.in) { opacity: 1; transform: none; }
 }
+
+/* ---------- front page hub (link in bio) ----------
+   Concept: the contents page of a printed field guide. Warm paper, ink type,
+   one red accent, numbered chapters instead of pill buttons. */
+body.on-hub { background: #F3EEE4; }
+.hub {
+  --paper: #F3EEE4; --ink-h: #17130F; --mute-h: #6F665B; --rule: rgba(23, 19, 15, 0.16);
+  position: relative; min-height: 100svh; color: var(--ink-h); background: var(--paper);
+  overflow: hidden; isolation: isolate;
+}
+/* paper grain + a soft warm light, no images needed */
+.hub::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .33 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hub::after {
+  content: ""; position: absolute; z-index: -2; width: 120vmax; height: 120vmax; left: 50%; top: -60vmax; transform: translateX(-30%);
+  background: radial-gradient(closest-side, rgba(255, 250, 240, 0.95), rgba(243, 238, 228, 0));
+}
+.hub-in {
+  max-width: 540px; margin: 0 auto; min-height: 100svh; display: flex; flex-direction: column;
+  padding: max(20px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+}
+.hub-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--ink-h);
+  font-family: var(--serif); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+}
+.hub-mark { font-weight: 600; letter-spacing: 0.34em; }
+.hub-meta { color: var(--mute-h); }
+
+.hub-cover { position: relative; padding: clamp(40px, 9vh, 84px) 0 clamp(28px, 5vh, 44px); }
+.hub-portrait {
+  float: right; width: 96px; height: 124px; object-fit: cover; border-radius: 50%;
+  margin: 4px 0 10px 16px; filter: grayscale(0.15) contrast(1.05);
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--ink-h);
+}
+.hub-eyebrow {
+  margin: 0 0 18px; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--mute-h);
+  display: flex; align-items: center; gap: 10px;
+}
+.hub-eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); }
+.hub-title {
+  margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 15vw, 4.6rem);
+  line-height: 0.92; letter-spacing: -0.025em; text-wrap: balance; word-break: keep-all;
+}
+.hub-intro { margin: 22px 0 0; max-width: 34ch; font-size: 0.95rem; line-height: 1.65; color: var(--mute-h); text-wrap: pretty; }
+
+.hub-label {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 4px;
+  font-family: var(--serif); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+}
+.hub-label i { flex: 1; height: 1px; background: var(--rule); }
+.hub-label span:last-child { color: var(--mute-h); letter-spacing: 0.1em; }
+
+.hub-list { list-style: none; margin: 0; padding: 0; }
+.hub-list li { border-bottom: 1px solid var(--rule); }
+.hub-link {
+  position: relative; display: grid; grid-template-columns: 1.9rem 1fr auto 22px; align-items: center; gap: 0 12px;
+  padding: 20px 4px; border-radius: 14px;
+  transition: background 0.35s ease, color 0.35s ease, padding 0.35s ease;
+}
+.hub-no { font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--accent); line-height: 1; align-self: start; padding-top: 2px; }
+.hub-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hub-txt b { font-size: 1.12rem; font-weight: 680; letter-spacing: -0.02em; line-height: 1.25; }
+.hub-txt small { font-size: 0.84rem; color: var(--mute-h); line-height: 1.5; }
+.hub-badge {
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 600; white-space: nowrap;
+  padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px;
+}
+.hub-go { width: 22px; height: 22px; position: relative; }
+.hub-go::before, .hub-go::after { content: ""; position: absolute; background: currentColor; transition: transform 0.35s ease; }
+.hub-go::before { left: 3px; right: 3px; top: 10.5px; height: 1px; }
+.hub-go::after { right: 3px; top: 7px; width: 8px; height: 8px; background: none; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.hub-link:hover, .hub-link:focus-visible { background: rgba(23, 19, 15, 0.045); padding-left: 12px; padding-right: 12px; }
+.hub-link:hover .hub-go::before, .hub-link:hover .hub-go::after { transform: translateX(3px); }
+.hub-link:hover .hub-go::after { transform: translateX(3px) rotate(45deg); }
+.hub-link:active { transform: scale(0.99); }
+
+/* chapter one is the one to press: an ink card with a red badge */
+.hub-list li:has(.is-featured) { border-bottom: 0; padding: 12px 0; }
+.hub-link.is-featured { background: var(--ink-h); color: var(--paper); padding: 24px 18px; box-shadow: 0 22px 40px -26px rgba(23, 19, 15, 0.7); }
+.hub-link.is-featured .hub-txt small { color: rgba(243, 238, 228, 0.66); }
+.hub-link.is-featured .hub-no { color: #F08A7E; }
+.hub-link.is-featured .hub-badge { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hub-link.is-featured:hover { background: #000; padding-left: 20px; padding-right: 16px; }
+.hub-link.ph-mark { outline-offset: -2px; }
+
+.hub-foot { margin-top: auto; padding-top: 40px; }
+.hub-social { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--serif); font-size: 1.1rem; font-style: italic; }
+.hub-social a { border-bottom: 1px solid var(--rule); padding-bottom: 1px; transition: border-color 0.3s; }
+.hub-social a:hover { border-color: var(--accent); }
+.hub-social a::after { content: " \2197"; font-style: normal; font-size: 0.8em; color: var(--mute-h); }
+.hub-social a[href^="#"]::after { content: " \2192"; }
+.hub-sign { margin: 22px 0 0; font-family: var(--serif); font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--mute-h); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hub-rv { animation: hubIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+  .hub-top { --d: 0; } .hub-eyebrow { --d: 1; } .hub-title { --d: 2; } .hub-intro { --d: 3; } .hub-label { --d: 3; }
+  @keyframes hubIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 380px) {
+  .hub-link { grid-template-columns: 2rem 1fr auto; }
+  .hub-go { display: none; }
+}

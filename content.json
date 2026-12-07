@@ -27,6 +27,57 @@
     "workLabel": "Work with me",
     "workSub": "For brands and collab: My resume, portfolio"
   },
+  "hub": {
+    "eyebrow": "A field guide by Chanho Park",
+    "title": "How to live a good life",
+    "intro": "13 years of baseball, now testing everything that makes a life good: body, mind, love. I share what works.",
+    "contentsLabel": "Start here",
+    "links": [
+      {
+        "label": "The 14-day reset",
+        "sub": "The exact plan I used. DM me “DETOX” on Instagram and I'll send it.",
+        "badge": "Free",
+        "url": "https://ig.me/m/icbc",
+        "featured": true,
+        "placeholder": false
+      },
+      {
+        "label": "A personal video from me",
+        "sub": "Birthday, congrats, a push before your big day.",
+        "badge": "$15",
+        "url": "mailto:chanhopark.collab@gmail.com?subject=Personal%20video%20request&body=Who%20is%20it%20for%3A%0AOccasion%3A%0AWhat%20should%20I%20say%3A%0AWhen%20do%20you%20need%20it%3A%0A",
+        "featured": false,
+        "placeholder": false
+      },
+      {
+        "label": "1:1 call with me",
+        "sub": "30 minutes on training, dating, or building your life.",
+        "badge": "$49",
+        "url": "mailto:chanhopark.collab@gmail.com?subject=1%3A1%20call%20request&body=What%20do%20you%20want%20to%20talk%20about%3A%0AYour%20time%20zone%3A%0AA%20few%20times%20that%20work%3A%0A",
+        "featured": false,
+        "placeholder": false
+      },
+      {
+        "label": "Brands and collabs",
+        "sub": "Media kit, numbers, and how to work with me.",
+        "badge": "Kit",
+        "url": "#work",
+        "featured": false,
+        "placeholder": false
+      }
+    ],
+    "socials": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/icbc/"
+      },
+      {
+        "label": "TikTok LIVE",
+        "url": "https://www.tiktok.com/@prkchanho"
+      }
+    ],
+    "aboutLabel": "More about me"
+  },
   "tracks": {
     "me": {
       "label": "PERSONAL",
