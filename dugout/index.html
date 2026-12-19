@@ -57,6 +57,7 @@ button { cursor: pointer; }
   width: 100%; border: 1px solid var(--line); background: var(--soft); border-radius: 6px; padding: 8px 10px;
 }
 .field textarea { min-height: 72px; resize: vertical; }
+.field textarea.grow { min-height: 0; resize: none; overflow: hidden; line-height: 1.5; }
 .check { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; }
 .imgrow { display: flex; gap: 6px; }
 .imgrow input { flex: 1; min-width: 0; }
@@ -205,6 +206,9 @@ button { cursor: pointer; }
   });
 
   /* ---------- generic field builder ---------- */
+  var ONE_LINE = ["url", "email", "cvUrl", "code", "highlight", "subject", "siteTitle", "masthead", "accent", "columns", "id", "handle"];
+  function growAll(root) { (root || document).querySelectorAll("textarea.grow").forEach(grow); }
+  function grow(t) { if (!t.offsetParent) return; t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
   function fieldHTML(path, def, val) {
     var key = def[0], label = def[1], kind = def[2] || "text", id = "f-" + path.join("-");
     if (kind === "check") return '<label class="check"><input type="checkbox" id="' + id + '" data-path="' + path.join(".") + '"' + (val ? " checked" : "") + "> " + esc(label) + "</label>";
@@ -212,7 +216,9 @@ button { cursor: pointer; }
     if (kind === "area") input = '<textarea id="' + id + '" data-path="' + path.join(".") + '">' + esc(val) + "</textarea>";
     else if (kind === "select") input = '<select id="' + id + '" data-path="' + path.join(".") + '">' + def[3].map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(val) === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
     else if (kind === "image") input = '<div class="imgrow"><input type="text" id="' + id + '" data-path="' + path.join(".") + '" value="' + esc(val) + '" placeholder="https://… 또는 업로드"><button class="btn" type="button" data-upload="' + path.join(".") + '">업로드</button></div>';
-    else input = '<input type="text" id="' + id + '" data-path="' + path.join(".") + '" value="' + esc(val) + '">';
+    else if (ONE_LINE.indexOf(key) >= 0) input = '<input type="text" id="' + id + '" data-path="' + path.join(".") + '" value="' + esc(val) + '">';
+    /* every other text field takes Enter as a line break, and the site shows it */
+    else input = '<textarea class="grow" rows="' + Math.max(1, String(val == null ? "" : val).split("\n").length) + '" id="' + id + '" data-path="' + path.join(".") + '">' + esc(val) + "</textarea>";
     return '<label class="field"><span>' + esc(label) + "</span>" + input + "</label>";
   }
   function getAt(path) { return path.reduce(function (o, k) { return o == null ? o : o[k]; }, c); }
@@ -222,7 +228,9 @@ button { cursor: pointer; }
     o[path[path.length - 1]] = v;
   }
 
+  pane.addEventListener("focusin", function (e) { if (e.target.classList && e.target.classList.contains("grow")) grow(e.target); });
   pane.addEventListener("input", function (e) {
+    if (e.target.classList && e.target.classList.contains("grow")) grow(e.target);
     var p = e.target.getAttribute("data-path");
     if (!p) return;
     var path = p.split(".");
@@ -496,6 +504,7 @@ button { cursor: pointer; }
     else if (tab === "gate") renderGate();
     else if (tab === "look") renderLook();
     else renderPublish();
+    growAll(pane);
     pane.scrollTop = y;
   }
   $("#tabs").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; tab = b.dataset.tab; pane.scrollTop = 0; render(); };

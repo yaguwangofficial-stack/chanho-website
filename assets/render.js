@@ -30,6 +30,8 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  /* text with the line breaks typed in the admin kept as <br> */
+  function txt(s) { return esc(tidy(s)).replace(/\n/g, "<br>"); }
   function tidy(s) { return String(s == null ? "" : s).replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim(); }
   function safeUrl(u) {
     u = String(u || "").trim();
@@ -75,42 +77,42 @@
       var av = safeUrl((c.profile && c.profile.avatar) || (c.hub && c.hub.avatar));
       return '<section class="hero' + ph(s) + '" id="s-' + esc(s.id) + '"><div class="wrap">' +
         (av ? '<img class="avatar rv" src="' + esc(av) + '" alt="">' : "") +
-        (s.eyebrow ? '<p class="eyebrow rv">' + esc(tidy(s.eyebrow)) + "</p>" : "") +
-        '<h1 class="rv">' + esc(tidy(s.headline)) + "</h1>" +
-        (s.sub ? '<p class="sub rv">' + esc(tidy(String(s.sub).replace(/\s*-->\s*/g, " → ").replace(/\s*\|\s*/g, "\n"))) + "</p>" : "") +
-        (c.profile && c.profile.catchphrase ? '<p class="catch rv">' + esc(tidy(c.profile.catchphrase)) + "</p>" : "") +
+        (s.eyebrow ? '<p class="eyebrow rv">' + txt(s.eyebrow) + "</p>" : "") +
+        '<h1 class="rv">' + txt(s.headline) + "</h1>" +
+        (s.sub ? '<p class="sub rv">' + txt(String(s.sub).replace(/\s*-->\s*/g, " → ").replace(/\s*\|\s*/g, "\n")) + "</p>" : "") +
+        (c.profile && c.profile.catchphrase ? '<p class="catch rv">' + txt(c.profile.catchphrase) + "</p>" : "") +
         "</div></section>";
     },
     now: function (s) {
       return open(s) + head(s) + '<div class="group rv">' +
         (s.items || []).map(function (it) {
-          var inner = '<span class="cell-main"><span class="cell-k">' + esc(tidy(it.label)) + "</span>" +
-            '<span class="cell-t">' + esc(tidy(it.text)) + "</span></span>" +
-            (tidy(it.badge) ? '<span class="cell-badge">' + esc(tidy(it.badge)) + "</span>" : "") + arrowFor(it.url);
+          var inner = '<span class="cell-main"><span class="cell-k">' + txt(it.label) + "</span>" +
+            '<span class="cell-t">' + txt(it.text) + "</span></span>" +
+            (tidy(it.badge) ? '<span class="cell-badge">' + txt(it.badge) + "</span>" : "") + arrowFor(it.url);
           return link(it.url, "cell st" + ph(it), inner);
         }).join("") + "</div>" + close;
     },
     links: function (s) {
       return open(s) + head(s) + '<div class="group rv">' + (s.items || []).map(function (it) {
-        var inner = '<span class="cell-main"><span class="cell-k">' + esc(tidy(it.label)) + "</span>" +
-          '<span class="cell-h">' + esc(tidy(it.handle)) + "</span>" +
-          (tidy(it.note) ? '<span class="cell-t">' + esc(tidy(it.note)) + "</span>" : "") + "</span>" + arrowFor(it.url);
+        var inner = '<span class="cell-main"><span class="cell-k">' + txt(it.label) + "</span>" +
+          '<span class="cell-h">' + txt(it.handle) + "</span>" +
+          (tidy(it.note) ? '<span class="cell-t">' + txt(it.note) + "</span>" : "") + "</span>" + arrowFor(it.url);
         return link(it.url, "cell st" + (safeUrl(it.url) ? "" : " is-off") + ph(it), inner);
       }).join("") + "</div>" + close;
     },
     list: function (s) {
-      return open(s) + head(s) + (s.intro ? '<p class="lead rv">' + esc(tidy(s.intro)) + "</p>" : "") +
+      return open(s) + head(s) + (s.intro ? '<p class="lead rv">' + txt(s.intro) + "</p>" : "") +
         '<ul class="checklist rv">' + (s.items || []).map(function (it) {
           return '<li class="st' + (it.done ? " done" : "") + ph(it) + '"><span class="box" role="img" aria-label="' + (it.done ? "Done" : "Not yet") + '"></span>' +
-            '<span class="t">' + esc(tidy(it.text)) + "</span>" + (tidy(it.note) ? '<span class="n">' + esc(tidy(it.note)) + "</span>" : "") + "</li>";
+            '<span class="t">' + txt(it.text) + "</span>" + (tidy(it.note) ? '<span class="n">' + txt(it.note) + "</span>" : "") + "</li>";
         }).join("") + "</ul>" + close;
     },
     promos: function (s) {
       return open(s) + head(s) + '<div class="group rv">' + (s.items || []).map(function (it) {
         var u = safeUrl(it.url);
-        var brand = u ? '<a class="cell-h" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(tidy(it.brand)) + "</a>" : '<span class="cell-h">' + esc(tidy(it.brand)) + "</span>";
-        return '<div class="cell st' + ph(it) + '"><span class="cell-main">' + brand + (tidy(it.text) ? '<span class="cell-t">' + esc(tidy(it.text)) + "</span>" : "") + "</span>" +
-          (tidy(it.code) ? morphBtn("code", tidy(it.code), esc(tidy(it.code))) : "") + "</div>";
+        var brand = u ? '<a class="cell-h" href="' + esc(u) + '" target="_blank" rel="noopener">' + txt(it.brand) + "</a>" : '<span class="cell-h">' + txt(it.brand) + "</span>";
+        return '<div class="cell st' + ph(it) + '"><span class="cell-main">' + brand + (tidy(it.text) ? '<span class="cell-t">' + txt(it.text) + "</span>" : "") + "</span>" +
+          (tidy(it.code) ? morphBtn("code", tidy(it.code), txt(it.code)) : "") + "</div>";
       }).join("") + "</div>" + close;
     },
     gallery: function (s) {
@@ -118,7 +120,7 @@
       return open(s) + head(s) + '<div class="cards rv">' + items.map(function (it, i) {
         var img = safeUrl(it.image), u = safeUrl(it.url);
         var media = img ? '<span class="card-media"><img loading="lazy" src="' + esc(img) + '" alt=""></span>' : "";
-        var body = '<span class="card-body"><span class="card-title">' + esc(tidy(it.title)) + "</span>" + (tidy(it.subtitle) ? '<span class="card-sub">' + esc(tidy(it.subtitle)) + "</span>" : "") + "</span>";
+        var body = '<span class="card-body"><span class="card-title">' + txt(it.title) + "</span>" + (tidy(it.subtitle) ? '<span class="card-sub">' + txt(it.subtitle) + "</span>" : "") + "</span>";
         /* a card only opens a detail when the detail has more to show */
         if (img || u || tidy(it.subtitle)) return '<button class="card st' + ph(it) + '" type="button" data-detail="gallery" data-sec="' + esc(s.id) + '" data-i="' + i + '">' + media + body + PLUS + "</button>";
         return '<div class="card is-static st' + ph(it) + '">' + body + "</div>";
@@ -126,22 +128,22 @@
     },
     stats: function (s) {
       return open(s) + head(s) + '<dl class="stats rv">' + (s.items || []).map(function (it) {
-        return '<div class="stat st' + ph(it) + '"><dt>' + esc(tidy(it.label)) + "</dt><dd>" + rolling(it.value) + "</dd></div>";
-      }).join("") + "</dl>" + (s.asOf ? '<p class="asof">' + esc(tidy(s.asOf)) + "</p>" : "") + close;
+        return '<div class="stat st' + ph(it) + '"><dt>' + txt(it.label) + "</dt><dd>" + rolling(it.value) + "</dd></div>";
+      }).join("") + "</dl>" + (s.asOf ? '<p class="asof">' + txt(s.asOf) + "</p>" : "") + close;
     },
     services: function (s) {
       return open(s) + head(s) + '<div class="cards rv">' + (s.items || []).map(function (it, i) {
         return '<button class="card st' + ph(it) + '" type="button" data-detail="services" data-sec="' + esc(s.id) + '" data-i="' + i + '">' +
-          '<span class="card-body"><span class="card-title">' + esc(tidy(it.title)) + "</span></span>" + PLUS + "</button>";
+          '<span class="card-body"><span class="card-title">' + txt(it.title) + "</span></span>" + PLUS + "</button>";
       }).join("") + "</div>" + close;
     },
     timeline: function (s) {
       return open(s) + head(s) + '<ol class="timeline rv">' + (s.items || []).map(function (it) {
-        return '<li class="st' + ph(it) + '"><span class="when">' + esc(tidy(it.when)) + "</span><div><h3>" + esc(tidy(it.title)) + "</h3><p>" + esc(tidy(it.text)) + "</p></div></li>";
+        return '<li class="st' + ph(it) + '"><span class="when">' + txt(it.when) + "</span><div><h3>" + txt(it.title) + "</h3><p>" + txt(it.text) + "</p></div></li>";
       }).join("") + "</ol>" + close;
     },
     text: function (s) {
-      return open(s) + head(s) + '<div class="prose rv' + ph(s) + '">' + esc(tidy(s.body)) + "</div>" + close;
+      return open(s) + head(s) + '<div class="prose rv' + ph(s) + '">' + txt(s.body) + "</div>" + close;
     },
     contact: function (s) {
       var cv = safeUrl(s.cvUrl);
@@ -149,7 +151,7 @@
       var t = tidy(s.tag);
       return '<section class="sec contact-sec' + ph(s) + '" id="s-' + esc(s.id) + '"><div class="wrap"><div class="contact rv">' +
         (t && t.toUpperCase() !== TAGS.contact ? '<p class="sec-eyebrow">' + esc(t) + "</p>" : "") +
-        (s.title ? "<h2>" + esc(tidy(s.title)) + "</h2>" : "") + (s.text ? "<p>" + esc(tidy(s.text)) + "</p>" : "") +
+        (s.title ? "<h2>" + txt(s.title) + "</h2>" : "") + (s.text ? "<p>" + txt(s.text) + "</p>" : "") +
         (checklist.length ? '<ul class="brief">' + checklist.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
         '<div class="actions">' +
         (s.email ? '<a class="btn fill" href="' + esc(mailtoOf(s)) + '">' + esc(s.button || "Email me") + "</a>" + morphBtn("btn", String(s.email).trim(), "Copy address") : "") +
@@ -232,7 +234,7 @@
     function words(t) {
       return t.split(/(\s+)/).map(function (w) {
         if (!w) return "";
-        if (/^\s+$/.test(w)) return " ";
+        if (/^\s+$/.test(w)) return /\n/.test(w) ? "<br>" : " ";
         return '<span class="kw"><span class="kw-i">' + esc(w) + "</span></span>";
       }).join("");
     }
@@ -251,27 +253,27 @@
       (cover ? '<div class="hub-cover hub-rv"><img src="' + esc(cover) + '" alt=""></div>' : "") +
       '<div class="hub-id hub-rv' + (cover ? "" : " solo") + '">' +
       (av ? '<img class="hub-avatar" src="' + esc(av) + '" alt="">' : "") +
-      '<div><h1 class="hub-name">' + esc(h.name || p.name || "") + "</h1>" +
-      (h.eyebrow ? '<p class="hub-loc">' + esc(tidy(h.eyebrow)) + "</p>" : "") + "</div></div>" +
+      '<div><h1 class="hub-name">' + txt(h.name || p.name || "") + "</h1>" +
+      (h.eyebrow ? '<p class="hub-loc">' + txt(h.eyebrow) + "</p>" : "") + "</div></div>" +
       (h.intro ? '<p class="hub-headline">' + kinetic(h.intro, h.highlight) + "</p>" : "") +
       "</header>";
     (h.sections || []).forEach(function (sec) {
       var links = (sec.links || []).filter(function (it) { return it && it.label; });
       if (!links.length) return;
-      out += '<section class="hub-sec">' + (sec.title ? '<h2 class="hub-label hub-rv">' + esc(tidy(sec.title)) + "</h2>" : "");
+      out += '<section class="hub-sec">' + (sec.title ? '<h2 class="hub-label hub-rv">' + txt(sec.title) + "</h2>" : "");
       var main = links.filter(function (it) { return it.featured && safeUrl(it.url); });
       var rest = links.filter(function (it) { return !(it.featured && safeUrl(it.url)); });
       out += main.map(function (it) {
         var ic = ICONS[it.icon] || "";
         return link(it.url, "hub-primary hub-rv" + ph(it), (ic ? '<span class="hub-ic">' + ic + "</span>" : "") +
-          '<span class="hub-txt"><b>' + esc(tidy(it.label)) + "</b>" + (it.sub ? "<small>" + esc(tidy(it.sub)) + "</small>" : "") + "</span>" + arrowFor(it.url));
+          '<span class="hub-txt"><b>' + txt(it.label) + "</b>" + (it.sub ? "<small>" + txt(it.sub) + "</small>" : "") + "</span>" + arrowFor(it.url));
       }).join("");
       if (rest.length) out += '<div class="group hub-rv">' + rest.map(function (it) {
         var ic = ICONS[it.icon] || "";
         var u = safeUrl(it.url);
         var inner = (ic ? '<span class="hub-ic">' + ic + "</span>" : "") +
-          '<span class="cell-main"><span class="cell-h">' + esc(tidy(it.label)) + "</span>" + (it.sub ? '<span class="cell-t">' + esc(tidy(it.sub)) + "</span>" : "") + "</span>" +
-          (tidy(it.badge) ? '<span class="cell-badge">' + esc(tidy(it.badge)) + "</span>" : "") + arrowFor(u);
+          '<span class="cell-main"><span class="cell-h">' + txt(it.label) + "</span>" + (it.sub ? '<span class="cell-t">' + txt(it.sub) + "</span>" : "") + "</span>" +
+          (tidy(it.badge) ? '<span class="cell-badge">' + txt(it.badge) + "</span>" : "") + arrowFor(u);
         return link(it.url, "cell" + (u ? "" : " is-off") + ph(it), inner);
       }).join("") + "</div>";
       out += "</section>";
@@ -482,16 +484,16 @@
     return out;
   }
   function detailHTML(c, kind, s, it) {
-    var x = '<p class="sheet-eyebrow">' + esc(tidy(s.title)) + '</p><h2 class="sheet-title">' + esc(tidy(it.title)) + "</h2>";
+    var x = '<p class="sheet-eyebrow">' + txt(s.title) + '</p><h2 class="sheet-title">' + txt(it.title) + "</h2>";
     var body = "";
     if (kind === "services") {
-      body += '<p class="sheet-text">' + esc(tidy(it.text)) + "</p>";
+      body += '<p class="sheet-text">' + txt(it.text) + "</p>";
       var ct = findContact(c);
       if (ct) body += '<div class="actions"><a class="btn fill" href="' + esc(mailtoOf(ct)) + '">' + esc(ct.button || "Email me") + "</a></div>";
     } else {
       var img = safeUrl(it.image), u = safeUrl(it.url);
       if (img) body += '<img class="sheet-img" src="' + esc(img) + '" alt="">';
-      if (tidy(it.subtitle)) body += '<p class="sheet-text">' + esc(tidy(it.subtitle)) + "</p>";
+      if (tidy(it.subtitle)) body += '<p class="sheet-text">' + txt(it.subtitle) + "</p>";
       if (u) body += '<div class="actions"><a class="btn fill" href="' + esc(u) + '" target="_blank" rel="noopener">Open' + OUT + "</a></div>";
     }
     return x + '<div class="sheet-body">' + body + "</div>";
