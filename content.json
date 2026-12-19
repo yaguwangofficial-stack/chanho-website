@@ -15,7 +15,7 @@
     "name": "Chanho Park",
     "short": "Chanho",
     "location": "Seoul, Korea",
-    "catchphrase": "Life is Short",
+    "catchphrase": "",
     "avatar": ""
   },
   "gate": {
@@ -32,7 +32,7 @@
     "avatar": "media/chanho-profile-20261207.jpg",
     "name": "Chanho Park",
     "eyebrow": "Seoul, South Korea",
-    "intro": "I lived as a baseball player my whole life. Now I'm trying everything to build a good life, and sharing all of it here.",
+    "intro": "I played baseball for 13 years. Now I'm trying everything to build a good life, and sharing all of it here.",
     "highlight": "good life",
     "sections": [
       {
@@ -49,7 +49,7 @@
           {
             "icon": "tiktok",
             "label": "TikTok LIVE",
-            "sub": "@prkchanho",
+            "sub": "@prkchanho · I go live every day",
             "badge": "",
             "url": "https://www.tiktok.com/@prkchanho",
             "featured": false
@@ -103,7 +103,7 @@
           "visible": true,
           "eyebrow": "Seoul, Korea",
           "headline": " Chanho Park",
-          "sub": "I played baseball for 13 years  (2011~2024) --> I speak English, Korean |\nMajored in Media (Marketing & Broadcasting) | Making content to achieve my goals and dream life."
+          "sub": "Former baseball player. 13 years, 2011–2024.\nI speak English and Korean, and majored in media.\nNow I make content while I chase my goals and my dream life."
         },
         {
           "id": "me-now",
@@ -113,23 +113,23 @@
           "items": [
             {
               "label": "Building an app",
-              "text": "Building an app with no coding experience. ",
+              "text": "Building an app with zero coding experience.",
               "url": "https://www.instagram.com/icbc?jplx=NTNuZTg5ZWhkYzh0&utm_source=qr",
               "badge": "Mantra app",
               "placeholder": false
             },
             {
-              "label": "personal brand",
-              "text": "Is it possible to get 10K followers?\nHow to make better content?",
+              "label": "Personal brand",
+              "text": "Can I get to 10K followers? Figuring out how to make better content, in public.",
               "url": "https://www.instagram.com/icbc?jplx=NTNuZTg5ZWhkYzh0&utm_source=qr",
               "badge": "Contents",
               "placeholder": false
             },
             {
-              "label": "What's your dream",
-              "text": "I wrote 100 goals, my desired life. I'm sharing the process to achieve them.",
+              "label": "100 goals",
+              "text": "I wrote down 100 goals, the life I want. I'm sharing the process of hitting them.",
               "url": "https://www.instagram.com/icbc?jplx=NTNuZTg5ZWhkYzh0&utm_source=qr",
-              "badge": "Good Life"
+              "badge": "Good life"
             }
           ]
         },
@@ -150,21 +150,21 @@
               "label": "TikTok (Live Streaming)",
               "handle": "@prkchanho",
               "url": "https://www.tiktok.com/@prkchanho?_r=1&_t=ZS-9BrBm9fzJRs",
-              "note": "I do Live Streaming here ",
+              "note": "I go live here every day",
               "placeholder": false
             },
             {
               "label": "YouTube",
               "handle": "Coming soon",
               "url": "",
-              "note": "I will post longer videos here",
+              "note": "Longer videos",
               "placeholder": false
             },
             {
               "label": "Instagram",
               "handle": "@wolhyu",
               "url": "https://www.instagram.com/wolhyu/",
-              "note": "My first brand for baseball players in Korea. Sharing my thoughts and questions."
+              "note": "My first brand, for baseball players in Korea. My thoughts and questions."
             }
           ],
           "tag": ""
@@ -174,10 +174,10 @@
           "type": "list",
           "visible": true,
           "title": "The list",
-          "intro": "Things I said I WILL  do. Checked ones are done.",
+          "intro": "Things I said I'd do. Checked ones are done.",
           "items": [
             {
-              "text": "Diet (98kg to 68kg)",
+              "text": "Lose 30 kg (98 kg → 68 kg)",
               "done": true,
               "note": ""
             },
@@ -189,7 +189,7 @@
             {
               "text": "Launch my own app",
               "done": false,
-              "note": "DoubleDay"
+              "note": ""
             }
           ],
           "tag": " "
@@ -201,9 +201,9 @@
           "title": "Codes and deals",
           "items": [
             {
-              "brand": "No brand deal yet",
-              "code": "X",
-              "text": "Don't have any code. One day you'll find some good deals here.",
+              "brand": "No brand deals yet",
+              "code": "",
+              "text": "When I find something worth using, the codes go here.",
               "url": "",
               "placeholder": false
             }
@@ -221,17 +221,17 @@
           "visible": true,
           "eyebrow": "For brands and partners",
           "headline": "My name is Chanho Park",
-          "sub": "Creator based in Seoul. Studied in OC, USA Former baseball player for 13 years. Majored in media studies. English-first short-form and daily live streams for a global audience."
+          "sub": "Creator based in Seoul. Former baseball player, 13 seasons.\nStudied in Orange County, USA, and majored in media.\nEnglish-first short-form and daily live streams for a global audience."
         },
         {
           "id": "work-stats",
           "type": "stats",
           "visible": true,
           "title": "The numbers",
-          "asOf": "As of 2026-12-20.",
+          "asOf": "Top follower countries: US 15.1%, Brazil 14.8%, India 7.7%, Mexico 4.9%. Korea 2.4%.\nAs of 2026-12-20.",
           "items": [
             {
-              "label": "age",
+              "label": "Age",
               "value": "26"
             },
             {
@@ -243,12 +243,12 @@
               "value": "3.6K"
             },
             {
-              "label": "IG views,  last 30 days",
+              "label": "IG views, last 30 days",
               "value": "1M"
             },
             {
-              "label": "Live streaming hours ",
-              "value": "200k+"
+              "label": "Reel views from non-followers, last 30 days",
+              "value": "94%"
             },
             {
               "label": "Languages",
@@ -260,23 +260,23 @@
           "id": "work-services",
           "type": "services",
           "visible": true,
-          "title": "What I can do ",
+          "title": "What I can do",
           "items": [
             {
               "title": "Short-form integrations",
-              "text": "Instagram Reels and TikToks in English, scripted around your product and my real routine."
+              "text": "Instagram Reels and TikToks in English, built around your product and my real routine."
             },
             {
               "title": "Live stream features",
-              "text": "Product moments inside my daily TikTok LIVE, with a global English-speaking chat."
+              "text": "Your product inside my daily TikTok LIVE, with a global English-speaking chat."
             },
             {
               "title": "Fitness and lifestyle",
-              "text": "Training, nutrition and daily life in Korea, from someone who has trained for 15 years."
+              "text": "Training, food and daily life in Korea, from someone who has trained for 15 years."
             },
             {
-              "title": "Review",
-              "text": "Product review including software, skin care, restaurant, accommodations etc",
+              "title": "Reviews",
+              "text": "I test apps, software, skincare and places on camera, and say what I actually think.",
               "placeholder": false
             }
           ]
@@ -290,17 +290,17 @@
             {
               "when": "2011 – 2024",
               "title": "Baseball player",
-              "text": "13 competitive seasons. In Korea, USA, currently training for fun."
+              "text": "13 competitive seasons, in Korea and the USA. Still training for fun."
             },
             {
               "when": "2026 –",
-              "title": "Content Creator",
-              "text": "Instagram. Daily TikTok LIVE, YouTube."
+              "title": "Content creator",
+              "text": "Instagram and daily TikTok LIVE. YouTube soon."
             },
             {
-              "when": "2020~2026",
+              "when": "2020 – 2026",
               "title": "Education",
-              "text": "Orange Coast College, California, USA Kyungpook National University, Daegu, Korea Media communication (Marketing)",
+              "text": "Orange Coast College, California, USA\nKyungpook National University, Daegu, Korea\nMedia & Communication (Marketing)",
               "placeholder": false
             }
           ],
@@ -314,7 +314,7 @@
           "columns": 2,
           "items": [
             {
-              "title": "Looking for Project or campaign",
+              "title": "Open for my first projects and campaigns.",
               "subtitle": "",
               "url": "",
               "image": "",
