@@ -184,7 +184,7 @@
             {
               "text": "Hit 10K followers in 100 days",
               "done": false,
-              "note": "Currently at 2K"
+              "note": "Currently at 3.6K"
             },
             {
               "text": "Launch my own app",
@@ -228,7 +228,7 @@
           "type": "stats",
           "visible": true,
           "title": "The numbers",
-          "asOf": "As of 2026-12-18.",
+          "asOf": "As of 2026-12-20.",
           "items": [
             {
               "label": "age",
@@ -240,7 +240,7 @@
             },
             {
               "label": "IG followers (@icbc)",
-              "value": "3.5K"
+              "value": "3.6K"
             },
             {
               "label": "IG views,  last 30 days",
