@@ -327,7 +327,7 @@ button { cursor: pointer; }
   function renderGate() {
     if (!c.hub) c.hub = hubDefault();
     var h = c.hub, secs = h.sections = h.sections || [];
-    var H = [["cover", "큰 사진", "image"], ["avatar", "동그란 프로필 사진", "image"], ["name", "이름"], ["eyebrow", "이름 아래 작은 글씨"], ["intro", "짧은 소개", "area"], ["aboutLabel", "맨 아래 개인 페이지 링크 글자"]];
+    var H = [["cover", "큰 사진", "image"], ["avatar", "동그란 프로필 사진", "image"], ["name", "이름"], ["eyebrow", "이름 아래 작은 글씨"], ["intro", "짧은 소개", "area"], ["highlight", "소개 중 빨간색으로 강조할 단어 (소개 글에 있는 그대로)"], ["aboutLabel", "맨 아래 개인 페이지 링크 글자"]];
     var out = '<p class="help">인스타 바이오 링크(chanho.blog)를 누르면 바로 보이는 첫 화면이에요. 링크를 비워두면 누를 수 없는 "준비 중" 칸이 돼요. 브랜드에게는 주소 뒤에 #work를 붙여 보내면 미디어킷이 바로 열려요.</p>' +
       H.map(function (f) { return fieldHTML(["hub", f[0]], f, h[f[0]]); }).join("");
     secs.forEach(function (sec, i) {
@@ -359,7 +359,7 @@ button { cursor: pointer; }
       fieldHTML(["settings", "mode"], ["mode", "밝기", "select", [["auto", "방문자 기기 따라가기"], ["light", "항상 밝게"], ["dark", "항상 어둡게"]]], s.mode) +
       '<label class="field"><span>포인트 색</span><input type="text" data-path="settings.accent" value="' + esc(s.accent) + '"></label><div class="swatches">' +
       sw.map(function (x) { return '<button type="button" data-accent="' + x + '" style="background:' + x + '" aria-label="' + x + '"></button>'; }).join("") + "</div>" +
-      fieldHTML(["settings", "displayFont"], ["displayFont", "제목 글꼴", "select", [["Pretendard", "Pretendard (예전 블로그와 같은 글꼴)"], ["Cormorant Garamond", "Cormorant (세리프)"], ["Anton", "Anton (썸네일 글꼴)"], ["Bebas Neue", "Bebas Neue"]]], s.displayFont) +
+      fieldHTML(["settings", "displayFont"], ["displayFont", "제목 글꼴", "select", [["Pretendard", "기본 (애플 기기는 SF Pro, 그 외 Pretendard)"], ["Cormorant Garamond", "Cormorant (세리프)"], ["Anton", "Anton (썸네일 글꼴)"], ["Bebas Neue", "Bebas Neue"]]], s.displayFont) +
       fieldHTML(["settings", "corners"], ["corners", "모서리", "select", [["soft", "둥글게"], ["sharp", "각지게"]]], s.corners) +
       fieldHTML(["settings", "width"], ["width", "페이지 폭", "select", [["normal", "보통"], ["wide", "넓게"]]], s.width) +
       fieldHTML(["settings", "showPlaceholders"], ["showPlaceholders", "임시(PLACEHOLDER) 항목을 사이트에 보여주기. 공개 전에 끄세요.", "check"], s.showPlaceholders) + "</div>" +
